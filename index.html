@@ -295,28 +295,6 @@ async function editProduct(i){
  await loadProducts();
 }
 
- const {error}=await sb.from("products").insert({
-   name:name,
-   price:price,
-   image_url:image,
-   description:desc,
-   is_active:true,
-   stock:1
- });
-
- if(error){
-   alert("فشل حفظ المنتج: "+error.message);
-   return;
- }
-
- alert("تم حفظ المنتج بنجاح");
- document.getElementById("pname").value="";
- document.getElementById("pprice").value="";
- document.getElementById("pimage").value="";
- document.getElementById("pdesc").value="";
-
- await loadProducts();
-}
 
 function renderDeleteList(){
  document.getElementById("deleteList").innerHTML=products.map((p,i)=>
