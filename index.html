@@ -306,31 +306,33 @@ renderProducts();
 const SUPABASE_URL = 'https://akfzlbjkopbwguqhhczn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_p-GNveqEcKSBXCWe3rNS9g_SJnzhxGq';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-window.editProduct = editProduct;
-async function loadProducts(){
-  const {data,error}=await sb
-    .from('products')
-    .select('*')
-    .eq('is_active',true);
+window.editProduct = function(i){
+  const p = products[i];
+  if(!p){ alert("المنتج غير موجود"); return; }
 
-  if(error){
-    console.log(error);
-    return;
-  }
+  const name = prompt("اسم المنتج:",p.name);
+  if(name===null) return;
 
-  if(data && data.length){
-    products=data.map(p=>({
-      id:p.id,
-      name:p.name,
-      price:p.price,
-      desc:p.description,
-      image:p.image_url
-    }));
+  const price = Number(prompt("السعر:",p.price));
+  if(!price || price<=0) return alert("السعر غير صحيح");
 
-    renderProducts();
-    renderDeleteList();
-  }
-}
+  const image = prompt("رابط الصورة:",p.image||"");
+  if(image===null) return;
+
+  const desc = prompt("وصف المنتج:",p.desc||"");
+  if(desc===null) return;
+
+  sb.from("products").update({
+    name:name.trim(),
+    price:price,
+    image_url:image.trim(),
+    description:desc.trim()
+  }).eq("id",p.id).then(({error})=>{
+    if(error){ alert("فشل التعديل: "+error.message); return; }
+    alert("تم تعديل المنتج بنجاح");
+    loadProducts();
+  });
+};
 
 loadProducts();
 </script>
