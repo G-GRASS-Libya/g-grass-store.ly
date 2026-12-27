@@ -4,64 +4,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G*GRASS | متجر المطابخ والإكسسوارات</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>G*GRASS | المطابخ والإكسسوارات</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f4f1;color:#202a30;font-family:Arial}
-header{background:#172b3a;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold}
-button{border:0;padding:12px 17px;border-radius:9px;cursor:pointer;font-size:15px}
-.gold{background:#c6a46a;color:#172b3a}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{background:#172b3a;color:white;padding:35px 20px;border-radius:15px;margin-bottom:20px}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tabs button{background:#ddd}
-.tabs button.active{background:#172b3a;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
-.card{background:white;border-radius:13px;overflow:hidden;padding:12px}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:9px}
-.price{color:#9b7842;font-weight:bold;font-size:19px}
-#admin{display:none;background:white;padding:18px;border-radius:12px;margin:20px 0}
-footer{text-align:center;background:#172b3a;color:white;padding:25px;margin-top:35px}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f2;color:#222}
+header{background:#17251f;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{margin:8px 0 0;color:#d8c9a3}
+nav{background:#fff;padding:14px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+button{border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-size:15px}
+.primary{background:#b69b65;color:white}
+.dark{background:#17251f;color:white}
+.hero{text-align:center;padding:35px 15px;background:#e8e5dc}
+.hero h2{font-size:25px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
+.card img{width:100%;height:190px;object-fit:cover;background:#ddd}
+.card-content{padding:15px}
+.price{color:#987b43;font-weight:bold;font-size:19px}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+.panel{background:white;padding:20px;border-radius:12px;margin:20px 0}
+.hidden{display:none}
+footer{background:#17251f;color:white;text-align:center;padding:25px;margin-top:30px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">G*GRASS</div>
-<div>
-<button onclick="login()">دخول الإدارة</button>
-<button class="gold" onclick="showCart()">🛒 السلة <span id="count">0</span></button>
-</div>
+<h1>G*GRASS</h1>
+<p>للمطابخ والإكسسوارات</p>
 </header>
 
-<main>
+<nav>
+<button class="dark" onclick="showProducts()">الرئيسية</button>
+<button class="primary" onclick="showCart()">🛒 السلة (<span id="count">0</span>)</button>
+<button class="dark" onclick="adminLogin()">دخول الإدارة</button>
+</nav>
+
 <section class="hero">
-<h1>مرحباً بكم في G*GRASS</h1>
-<p>للمطابخ والإكسسوارات</p>
-<p>اختار احتياجات مطبخك من منتجاتنا.</p>
+<h2>اختار احتياجات مطبخك</h2>
+<p>جودة وأناقة في عالم المطابخ والإكسسوارات</p>
 </section>
 
-<div id="admin">
-<h2>لوحة الإدارة</h2>
-<input id="name" placeholder="اسم المنتج">
-<select id="cat"></select>
-<input id="price" type="number" placeholder="السعر">
-<textarea id="desc" placeholder="وصف المنتج"></textarea>
-<input id="photo" type="file" accept="image/*">
-<button class="gold" onclick="saveProduct()">حفظ المنتج</button>
-<button onclick="logout()">تسجيل الخروج</button>
-<hr>
-<input id="newcat" placeholder="اسم القسم الجديد">
-<button onclick="addCategory()">إضافة قسم</button>
-</div>
+<main class="container">
 
-<input id="search" placeholder="ابحث عن منتج..." oninput="render()">
-<div class="tabs" id="tabs"></div>
+<section id="productsSection">
 <h2>منتجاتنا</h2>
-<div class="grid" id="products">جاري تحميل المنتجات...</div>
+<div id="products" class="products"></div>
+</section>
+
+<section id="cartSection" class="panel hidden">
+<h2>سلة الطلبات</h2>
+<div id="cartItems"></div>
+<h3>الإجمالي: <span id="total">0</span> د.ل</h3>
+<input id="customer" placeholder="اسم الزبون">
+<input id="phone" placeholder="رقم الهاتف">
+<input id="address" placeholder="العنوان">
+<textarea id="notes" placeholder="ملاحظات على الطلب"></textarea>
+<button class="primary" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+<button class="dark" onclick="showProducts()">مواصلة التسوق</button>
+</section>
+
+<section id="adminSection" class="panel hidden">
+<h2>لوحة إدارة المنتجات</h2>
+<input id="adminPassword" type="password" placeholder="كلمة مرور الإدارة">
+<button class="dark" onclick="checkAdmin()">دخول</button>
+<div id="adminTools" class="hidden">
+<hr>
+<h3>إضافة منتج</h3>
+<input id="pname" placeholder="اسم المنتج">
+<input id="pprice" type="number" placeholder="السعر بالدينار">
+<input id="pimage" placeholder="رابط صورة المنتج">
+<textarea id="pdesc" placeholder="وصف المنتج"></textarea>
+<button class="primary" onclick="addProduct()">حفظ المنتج</button>
+<h3>حذف منتج</h3>
+<div id="deleteList"></div>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -71,133 +92,135 @@ footer{text-align:center;background:#172b3a;color:white;padding:25px;margin-top:
 </footer>
 
 <script>
-const URL='https://akfzlbjkopbwguqhhczn.supabase.co';
-const KEY='sb_publishable_p-GNveqEcKSBXCWe3rNS9g_SJnzhxGq';
-const db=window.supabase.createClient(URL,KEY);
+const ADMIN_PASSWORD="123456";
+const WHATSAPP="218922906804";
 
-let products=[],categories=[],cart={},user=null,category='الكل';
+let products=JSON.parse(localStorage.getItem("gg_products")||"[]");
+let cart={};
 
-async function load(){
- const [p,c]=await Promise.all([
- db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false}),
- db.from('categories').select('*').order('name')
- ]);
- if(p.error||c.error){
- document.getElementById('products').textContent='تعذر تحميل المنتجات: '+(p.error?.message||c.error?.message);
+function saveProducts(){
+ localStorage.setItem("gg_products",JSON.stringify(products));
+}
+
+function renderProducts(){
+ const box=document.getElementById("products");
+ box.innerHTML="";
+ if(!products.length){
+ box.innerHTML="<p>لا توجد منتجات حالياً. انتظر إضافة المنتجات من الإدارة.</p>";
  return;
  }
- products=p.data||[];
- categories=c.data||[];
- render();
- tabs();
- fillCategories();
-}
-
-function tabs(){
- let names=['الكل',...categories.map(c=>c.name)];
- document.getElementById('tabs').innerHTML=names.map(n=>
- `<button class="${n===category?'active':''}" onclick="setCategory('${n.replace(/'/g,"\\'")}')">${n}</button>`
- ).join('');
-}
-
-function setCategory(c){category=c;tabs();render()}
-
-function render(){
- let q=document.getElementById('search').value.toLowerCase();
- let list=products.filter(p=>
- (category==='الكل'||categories.find(c=>c.id===p.category_id)?.name===category)&&
- (p.name||'').toLowerCase().includes(q)
- );
- document.getElementById('products').innerHTML=list.map(p=>`
+ products.forEach((p,i)=>{
+ box.innerHTML+=`
  <div class="card">
- ${p.image_url?`<img src="${p.image_url}">`:'<p>لا توجد صورة</p>'}
+ <img src="${p.image||'https://via.placeholder.com/400x250?text=G-GRASS'}" alt="صورة المنتج">
+ <div class="card-content">
  <h3>${p.name}</h3>
- <p>${p.description||''}</p>
- <p class="price">${p.price||'حسب الطلب'} د.ل</p>
- <button class="gold" onclick="add('${p.id}')">أضف للسلة</button>
- </div>`).join('')||'لا توجد منتجات حالياً';
+ <p>${p.desc||""}</p>
+ <p class="price">${p.price} د.ل</p>
+ <button class="primary" onclick="addToCart(${i})">أضف للسلة</button>
+ </div></div>`;
+ });
 }
 
-function fillCategories(){
- document.getElementById('cat').innerHTML=
- categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+function addToCart(i){
+ cart[i]=(cart[i]||0)+1;
+ updateCount();
+ alert("تمت إضافة المنتج للسلة");
 }
 
-function add(id){
- cart[id]=(cart[id]||0)+1;
- document.getElementById('count').textContent=
+function updateCount(){
+ document.getElementById("count").innerText=
  Object.values(cart).reduce((a,b)=>a+b,0);
 }
 
+function showProducts(){
+ document.getElementById("productsSection").classList.remove("hidden");
+ document.getElementById("cartSection").classList.add("hidden");
+ document.getElementById("adminSection").classList.add("hidden");
+}
+
 function showCart(){
- let lines=Object.entries(cart).map(([id,n])=>{
- let p=products.find(x=>x.id===id);
- return p?p.name+' × '+n:null;
- }).filter(Boolean).join('\n');
- if(!lines)return alert('السلة فارغة');
- let name=prompt('اكتب اسمك');
- if(!name)return;
- let phone=prompt('رقم هاتفك');
- if(!phone)return;
- let msg='طلب جديد من G*GRASS\nالاسم: '+name+'\nالهاتف: '+phone+'\n'+lines;
- window.open('https://wa.me/218922906804?text='+encodeURIComponent(msg),'_blank');
-}
-
-async function login(){
- let email=prompt('البريد الإلكتروني للمدير');
- if(!email)return;
- let password=prompt('كلمة المرور');
- if(!password)return;
- let r=await db.auth.signInWithPassword({email,password});
- if(r.error)return alert(r.error.message);
- user=r.data.user;
- let a=await db.from('profiles').select('role').eq('id',user.id).single();
- if(a.error||a.data.role!=='admin'){
- await db.auth.signOut();user=null;
- return alert('ليس لديك صلاحية الإدارة');
- }
- document.getElementById('admin').style.display='block';
-}
-
-async function logout(){
- await db.auth.signOut();
- user=null;
- document.getElementById('admin').style.display='none';
-}
-
-async function saveProduct(){
- if(!user)return alert('سجل دخول المدير');
- let name=document.getElementById('name').value.trim();
- let category_id=document.getElementById('cat').value;
- let price=Number(document.getElementById('price').value)||0;
- let description=document.getElementById('desc').value;
- let file=document.getElementById('photo').files[0];
- if(!name||!category_id)return alert('أدخل الاسم والقسم');
- let image_url=null;
- if(file){
- let path=crypto.randomUUID()+'-'+file.name;
- let up=await db.storage.from('products').upload(path,file);
- if(up.error)return alert(up.error.message);
- image_url=db.storage.from('products').getPublicUrl(path).data.publicUrl;
- }
- let r=await db.from('products').insert({
- name,category_id,price,description,image_url,is_active:true
+ document.getElementById("productsSection").classList.add("hidden");
+ document.getElementById("adminSection").classList.add("hidden");
+ document.getElementById("cartSection").classList.remove("hidden");
+ let html="",total=0;
+ Object.keys(cart).forEach(k=>{
+ let p=products[k];
+ if(!p)return;
+ let sum=p.price*cart[k];
+ total+=sum;
+ html+=`<p>${p.name} × ${cart[k]} = ${sum} د.ل</p>`;
  });
- if(r.error)return alert(r.error.message);
- alert('تم حفظ المنتج');
- load();
+ document.getElementById("cartItems").innerHTML=html||"السلة فارغة";
+ document.getElementById("total").innerText=total;
 }
 
-async function addCategory(){
- let name=document.getElementById('newcat').value.trim();
- if(!name)return alert('اكتب اسم القسم');
- let r=await db.from('categories').insert({name});
- if(r.error)return alert(r.error.message);
- document.getElementById('newcat').value='';
- await load();
+function sendOrder(){
+ if(!Object.keys(cart).length){alert("السلة فارغة");return;}
+ let name=document.getElementById("customer").value;
+ let phone=document.getElementById("phone").value;
+ let address=document.getElementById("address").value;
+ let notes=document.getElementById("notes").value;
+ if(!name||!phone){alert("اكتب الاسم ورقم الهاتف");return;}
+ let msg="طلب جديد من G*GRASS%0A";
+ msg+="الاسم: "+name+"%0Aالهاتف: "+phone+"%0Aالعنوان: "+address+"%0A";
+ let total=0;
+ Object.keys(cart).forEach(k=>{
+ let p=products[k];
+ if(!p)return;
+ msg+=p.name+" × "+cart[k]+"%0A";
+ total+=p.price*cart[k];
+ });
+ msg+="الإجمالي: "+total+" د.ل%0Aالملاحظات: "+notes;
+ window.open("https://wa.me/"+WHATSAPP+"?text="+msg,"_blank");
 }
 
-load();
+function adminLogin(){
+ document.getElementById("productsSection").classList.add("hidden");
+ document.getElementById("cartSection").classList.add("hidden");
+ document.getElementById("adminSection").classList.remove("hidden");
+}
+
+function checkAdmin(){
+ if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
+ document.getElementById("adminTools").classList.remove("hidden");
+ renderDeleteList();
+ }else alert("كلمة المرور غير صحيحة");
+}
+
+function addProduct(){
+ let name=document.getElementById("pname").value.trim();
+ let price=Number(document.getElementById("pprice").value);
+ let image=document.getElementById("pimage").value.trim();
+ let desc=document.getElementById("pdesc").value.trim();
+ if(!name||price<=0){alert("اكتب اسم المنتج والسعر");return;}
+ products.push({name,price,image,desc});
+ saveProducts();
+ renderProducts();
+ renderDeleteList();
+ alert("تم حفظ المنتج");
+ document.getElementById("pname").value="";
+ document.getElementById("pprice").value="";
+ document.getElementById("pimage").value="";
+ document.getElementById("pdesc").value="";
+}
+
+function renderDeleteList(){
+ document.getElementById("deleteList").innerHTML=products.map((p,i)=>
+ `<p>${p.name} <button onclick="deleteProduct(${i})">حذف</button></p>`
+ ).join("");
+}
+
+function deleteProduct(i){
+ if(confirm("هل تريد حذف المنتج؟")){
+ products.splice(i,1);
+ saveProducts();
+ renderProducts();
+ renderDeleteList();
+ }
+}
+
+renderProducts();
 </script>
 </body>
 </html>
