@@ -246,13 +246,23 @@ function renderDeleteList(){
  ).join("");
 }
 
-function deleteProduct(i){
- if(confirm("هل تريد حذف المنتج؟")){
- products.splice(i,1);
- saveProducts();
- renderProducts();
- renderDeleteList();
+async function deleteProduct(i){
+ if(!confirm("هل تريد حذف المنتج؟")) return;
+
+ const id=products[i].id;
+
+ const {error}=await sb
+   .from("products")
+   .delete()
+   .eq("id",id);
+
+ if(error){
+   alert("فشل الحذف: "+error.message);
+   return;
  }
+
+ alert("تم حذف المنتج");
+ await loadProducts();
 }
 
 renderProducts();
