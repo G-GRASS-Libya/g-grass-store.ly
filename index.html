@@ -306,6 +306,28 @@ renderProducts();
 const SUPABASE_URL = 'https://akfzlbjkopbwguqhhczn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_p-GNveqEcKSBXCWe3rNS9g_SJnzhxGq';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+async function loadProducts(){
+  const {data,error}=await sb
+    .from("products")
+    .select("*")
+    .eq("is_active",true);
+
+  if(error){
+    alert("خطأ تحميل المنتجات: "+error.message);
+    return;
+  }
+
+  products=data.map(p=>({
+    id:p.id,
+    name:p.name,
+    price:p.price,
+    desc:p.description,
+    image:p.image_url
+  }));
+
+  renderProducts();
+  renderDeleteList();
+}
 window.editProduct = function(i){
   const p = products[i];
   if(!p){ alert("المنتج غير موجود"); return; }
