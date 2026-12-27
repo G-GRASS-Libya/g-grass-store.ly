@@ -182,11 +182,28 @@ function adminLogin(){
  document.getElementById("adminSection").classList.remove("hidden");
 }
 
-function checkAdmin(){
- if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
+async function checkAdmin(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+
+ const {data,error}=await sb.auth.signInWithPassword({
+   email,
+   password
+ });
+
+ if(error){
+   alert("بيانات الدخول غير صحيحة");
+   return;
+ }
+
+ if(data.user.id!=="e66d1fe9-1e6b-402a-a70d-623a9b12bb8f"){
+   await sb.auth.signOut();
+   alert("هذا الحساب ليس مدير المتجر");
+   return;
+ }
+
  document.getElementById("adminTools").classList.remove("hidden");
  renderDeleteList();
- }else alert("كلمة المرور غير صحيحة");
 }
 
 function addProduct(){
