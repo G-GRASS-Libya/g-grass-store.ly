@@ -274,7 +274,7 @@ function renderDeleteList(){
  document.getElementById("deleteList").innerHTML=products.map((p,i)=>
  `<p>
  ${p.name}
- <button onclick="editProduct(${i})">تعديل</button>
+ <button onclick="alert('زر التعديل يعمل'); editProduct(${i})">تعديل</button>
  <button onclick="deleteProduct(${i})">حذف</button>
  </p>`
  ).join("");
