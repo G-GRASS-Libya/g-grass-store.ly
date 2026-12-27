@@ -209,13 +209,61 @@ async function checkAdmin(){
 async function addProduct(){
  let name=document.getElementById("pname").value.trim();
  let price=Number(document.getElementById("pprice").value);
- let image=document.getElementById("pimage").value.trim();
+ let file=document.getElementById("pimage").files[0];
  let desc=document.getElementById("pdesc").value.trim();
 
- if(!name||price<=0){
+ if(!name || price<=0){
    alert("اكتب اسم المنتج والسعر");
    return;
  }
+
+ if(!file){
+   alert("اختار صورة المنتج");
+   return;
+ }
+
+ let image="";
+
+ const fileName=Date.now()+"_"+file.name;
+
+ const {error:uploadError}=await sb.storage
+   .from("products")
+   .upload(fileName,file);
+
+ if(uploadError){
+   alert("فشل رفع الصورة: "+uploadError.message);
+   return;
+ }
+
+ const {data:urlData}=sb.storage
+   .from("products")
+   .getPublicUrl(fileName);
+
+ image=urlData.publicUrl;
+
+ const {error}=await sb.from("products").insert({
+   name:name,
+   price:price,
+   image_url:image,
+   description:desc,
+   is_active:true,
+   stock:1
+ });
+
+ if(error){
+   alert("فشل حفظ المنتج: "+error.message);
+   return;
+ }
+
+ alert("تم حفظ المنتج والصورة بنجاح");
+
+ document.getElementById("pname").value="";
+ document.getElementById("pprice").value="";
+ document.getElementById("pimage").value="";
+ document.getElementById("pdesc").value="";
+
+ await loadProducts();
+}
 async function editProduct(i){
  const p=products[i];
 
