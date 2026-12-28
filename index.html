@@ -81,7 +81,8 @@ footer{background:#17251f;color:white;text-align:center;padding:25px;margin-top:
 <h3>إضافة منتج</h3>
 <input id="pname" placeholder="اسم المنتج">
 <input id="pprice" type="number" placeholder="السعر بالدينار">
-<input id="pimage" type="file" accept="image/*">
+<label>صور المنتج (يمكن اختيار أكثر من صورة)</label>
+<input id="pimage" type="file" accept="image/*" multiple>
 <textarea id="pdesc" placeholder="وصف المنتج"></textarea>
 <button class="primary" onclick="addProduct()">حفظ المنتج</button>
 <h3>حذف منتج</h3>
