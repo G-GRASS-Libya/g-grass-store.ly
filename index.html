@@ -100,15 +100,29 @@ margin:10px auto;
 <button class="primary" onclick="saveMainBanner()">حفظ صورة الواجهة</button>
 
 <hr>
+
 <h3>إضافة منتج</h3>
+
 <input id="pname" placeholder="اسم المنتج">
+
 <input id="pprice" type="number" placeholder="السعر بالدينار">
+
+<label>القسم</label>
+<select id="pcategory">
+  <option value="رخام كورين">رخام كورين</option>
+  <option value="منتجات G*GRASS">منتجات G*GRASS</option>
+  <option value="منتجات OSCAR">منتجات OSCAR</option>
+  <option value="منتجات BLUM">منتجات BLUM</option>
+</select>
+
 <label>صور المنتج (يمكن اختيار أكثر من صورة)</label>
 <input id="pimage" type="file" accept="image/*" multiple>
+
 <textarea id="pdesc" placeholder="وصف المنتج"></textarea>
+
 <button class="primary" onclick="addProduct()">حفظ المنتج</button>
 
-<h3>حذف منتج</h3>
+<h3>حذف أو تعديل منتج</h3>
 <div id="deleteList"></div>
 </div>
 </section>
@@ -116,6 +130,7 @@ margin:10px auto;
 </main>
 
 <footer>
+
 <strong>G*GRASS للمطابخ والإكسسوارات</strong>
 <p>زناته، بجانب حلويات الصراحة</p>
 <p>واتساب: 0922906804</p>
