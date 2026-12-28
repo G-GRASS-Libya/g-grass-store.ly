@@ -61,14 +61,37 @@ margin:10px auto;
 
 <main class="container">
 
+
 <section id="productsSection">
 <h2>منتجاتنا</h2>
+
+<div style="
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+">
+
+<button class="primary" onclick="filterCategory('الكل')">الكل</button>
+
+<button onclick="filterCategory('رخام كورين')">رخام كورين</button>
+
+<button onclick="filterCategory('منتجات G*GRASS')">G*GRASS</button>
+
+<button onclick="filterCategory('منتجات OSCAR')">OSCAR</button>
+
+<button onclick="filterCategory('منتجات BLUM')">BLUM</button>
+
+</div>
+
 <div style="display:flex;gap:10px;margin-bottom:15px">
- <button onclick="setProductView('grid')">عرض مربعات</button>
- <button onclick="setProductView('list')">عرض قائمة</button>
+<button onclick="setProductView('grid')">عرض مربعات</button>
+<button onclick="setProductView('list')">عرض قائمة</button>
 </div>
 
 <div id="products" class="products"></div>
+</section>
+
 </section>
 
 <section id="cartSection" class="panel hidden">
