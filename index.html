@@ -394,6 +394,58 @@ window.editProduct = function(i){
   });
 };
 
+async function editProduct(i){
+ const p=products[i];
+
+ const name=prompt("اسم المنتج:",p.name);
+ if(name===null) return;
+
+ const price=Number(prompt("السعر:",p.price));
+ if(!price || price<=0){
+  alert("السعر غير صحيح");
+  return;
+ }
+
+ const desc=prompt("وصف المنتج:",p.desc||"");
+ if(desc===null) return;
+
+ const categories=[
+  "رخام كورين",
+  "منتجات G*GRASS",
+  "منتجات OSCAR",
+  "منتجات BLUM"
+ ];
+
+ const category=prompt(
+  "اكتب رقم القسم:\n1- رخام كورين\n2- منتجات G*GRASS\n3- منتجات OSCAR\n4- منتجات BLUM",
+  categories.indexOf(p.category)+1 || 2
+ );
+
+ if(category===null) return;
+
+ const selected=categories[Number(category)-1];
+
+ if(!selected){
+  alert("رقم القسم غير صحيح");
+  return;
+ }
+
+ const {error}=await sb.from("products").update({
+  name:name.trim(),
+  price:price,
+  description:desc.trim(),
+  category:selected
+ }).eq("id",p.id);
+
+ if(error){
+  alert("فشل التعديل: "+error.message);
+  return;
+ }
+
+ alert("تم تعديل المنتج والقسم بنجاح");
+ await loadProducts();
+}
+
 loadProducts();
 function renderDeleteList(){
  const box=document.getElementById("deleteList");
