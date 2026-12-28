@@ -436,6 +436,7 @@ window.editProduct = function(i){
   });
 };
 
+
 async function editProduct(i){
  const p=products[i];
 
@@ -458,17 +459,22 @@ async function editProduct(i){
   "منتجات BLUM"
  ];
 
- const category=prompt(
-  "اكتب رقم القسم:\n1- رخام كورين\n2- منتجات G*GRASS\n3- منتجات OSCAR\n4- منتجات BLUM",
-  categories.indexOf(p.category)+1 || 2
+ let selected=prompt(
+  "اختار رقم القسم:\n"+
+  "1 - رخام كورين\n"+
+  "2 - منتجات G*GRASS\n"+
+  "3 - منتجات OSCAR\n"+
+  "4 - منتجات BLUM",
+  String(categories.indexOf(p.category)+1 > 0
+   ? categories.indexOf(p.category)+1 : 2)
  );
 
- if(category===null) return;
+ if(selected===null) return;
 
- const selected=categories[Number(category)-1];
+ const category=categories[Number(selected)-1];
 
- if(!selected){
-  alert("رقم القسم غير صحيح");
+ if(!category){
+  alert("اختار رقم من 1 إلى 4");
   return;
  }
 
@@ -476,7 +482,7 @@ async function editProduct(i){
   name:name.trim(),
   price:price,
   description:desc.trim(),
-  category:selected
+  category:category
  }).eq("id",p.id);
 
  if(error){
@@ -487,6 +493,7 @@ async function editProduct(i){
  alert("تم تعديل المنتج والقسم بنجاح");
  await loadProducts();
 }
+
 
 loadProducts();
 function renderDeleteList(){
