@@ -485,6 +485,44 @@ async function saveStoreLogo(){
 
  alert("تم حفظ الشعار بنجاح");
 }
+async function saveMainBanner(){
+ const file=document.getElementById("bannerFile").files[0];
+
+ if(!file){
+  alert("اختار صورة الواجهة أولاً");
+  return;
+ }
+
+ const fileName="main-banner-"+Date.now()+"."+file.name.split(".").pop();
+
+ const {error:uploadError}=await sb.storage
+  .from("products")
+  .upload(fileName,file);
+
+ if(uploadError){
+  alert("فشل رفع الصورة: "+uploadError.message);
+  return;
+ }
+
+ const {data:urlData}=sb.storage
+  .from("products")
+  .getPublicUrl(fileName);
+
+ const {error}=await sb
+  .from("store_settings")
+  .update({banner_url:urlData.publicUrl})
+  .eq("id",1);
+
+ if(error){
+  alert("فشل حفظ الصورة: "+error.message);
+  return;
+ }
+
+ document.getElementById("mainBanner").src=urlData.publicUrl;
+ document.getElementById("mainBanner").style.display="block";
+
+ alert("تم حفظ صورة الواجهة بنجاح");
+}
 async function loadStoreLogo(){
  const {data,error}=await sb
   .from("store_settings")
