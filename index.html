@@ -526,21 +526,28 @@ async function saveMainBanner(){
 async function loadStoreLogo(){
  const {data,error}=await sb
   .from("store_settings")
-  .select("logo_url")
+  .select("logo_url,banner_url")
   .eq("id",1)
   .single();
 
  if(error){
-  console.log("Logo load error:",error.message);
+  console.log("Store settings error:",error.message);
   return;
  }
 
- if(data && data.logo_url){
+ if(data.logo_url){
   const logo=document.getElementById("siteLogo");
   logo.src=data.logo_url;
   logo.style.display="block";
  }
+
+ if(data.banner_url){
+  const banner=document.getElementById("mainBanner");
+  banner.src=data.banner_url;
+  banner.style.display="block";
+ }
 }
+
 loadStoreLogo();
 </script>
 <div id="productModal" style="
