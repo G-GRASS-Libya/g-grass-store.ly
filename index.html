@@ -486,66 +486,49 @@ async function saveStoreLogo(){
  alert("تم حفظ الشعار بنجاح");
 }
 async function saveMainBanner(){
- const file=document.getElementById("bannerFile").files[0];
+ const files=document.getElementById("bannerFile").files;
 
- if(!file){
-  alert("اختار صورة الواجهة أولاً");
+ if(!files.length){
+  alert("اختار صورة واحدة على الأقل");
   return;
  }
 
- const fileName="main-banner-"+Date.now()+"."+file.name.split(".").pop();
+ let imageUrls=[];
 
- const {error:uploadError}=await sb.storage
-  .from("products")
-  .upload(fileName,file);
+ for(let i=0;i<files.length;i++){
+  const file=files[i];
+  const fileName="main-banner-"+Date.now()+"-"+i+"."+file.name.split(".").pop();
 
- if(uploadError){
-  alert("فشل رفع الصورة: "+uploadError.message);
-  return;
+  const {error:uploadError}=await sb.storage
+   .from("products")
+   .upload(fileName,file);
+
+  if(uploadError){
+   alert("فشل رفع الصورة: "+uploadError.message);
+   return;
+  }
+
+  const {data:urlData}=sb.storage
+   .from("products")
+   .getPublicUrl(fileName);
+
+  imageUrls.push(urlData.publicUrl);
  }
-
- const {data:urlData}=sb.storage
-  .from("products")
-  .getPublicUrl(fileName);
 
  const {error}=await sb
   .from("store_settings")
-  .update({banner_url:urlData.publicUrl})
+  .update({
+   banner_images:imageUrls,
+   banner_url:imageUrls[0]
+  })
   .eq("id",1);
 
  if(error){
-  alert("فشل حفظ الصورة: "+error.message);
+  alert("فشل حفظ الصور: "+error.message);
   return;
  }
 
- document.getElementById("mainBanner").src=urlData.publicUrl;
- document.getElementById("mainBanner").style.display="block";
-
- alert("تم حفظ صورة الواجهة بنجاح");
-}
-async function loadStoreLogo(){
- const {data,error}=await sb
-  .from("store_settings")
-  .select("logo_url,banner_url")
-  .eq("id",1)
-  .single();
-
- if(error){
-  console.log("Store settings error:",error.message);
-  return;
- }
-
- if(data.logo_url){
-  const logo=document.getElementById("siteLogo");
-  logo.src=data.logo_url;
-  logo.style.display="block";
- }
-
- if(data.banner_url){
-  const banner=document.getElementById("mainBanner");
-  banner.src=data.banner_url;
-  banner.style.display="block";
- }
+ alert("تم حفظ جميع صور الواجهة بنجاح");
 }
 
 loadStoreLogo();
