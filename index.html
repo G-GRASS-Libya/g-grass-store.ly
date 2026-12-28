@@ -142,9 +142,9 @@ function renderProducts(){
  box.innerHTML+=`
  <div class="card" style="${productView === 'list' ? 'display:flex;flex-direction:row;align-items:center;gap:12px;text-align:right;' : ''}">
  <img src="${p.image||'https://via.placeholder.com/400x250?text=G-GRASS'}"
- alt="صورة المنتج"
- onclick="openProduct(${i})"
- style="cursor:pointer">
+alt="صورة المنتج"
+onclick="openProduct(${i})"
+style="cursor:pointer;${productView === 'list' ? 'width:120px;height:120px;object-fit:cover;' : 'width:100%;'}">
 
  <div class="card-content">
  <h3 onclick="openProduct(${i})" style="cursor:pointer">${p.name}</h3>
