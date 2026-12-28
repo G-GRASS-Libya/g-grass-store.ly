@@ -379,7 +379,8 @@ async function loadProducts(){
     name:p.name,
     price:p.price,
     desc:p.description,
-    image:p.image_url
+    image:p.image_url,
+    images:p.images || (p.image_url ? [p.image_url] : [])
   }));
 
   renderProducts();
