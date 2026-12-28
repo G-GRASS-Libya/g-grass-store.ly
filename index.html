@@ -476,6 +476,24 @@ async function saveStoreLogo(){
 
  alert("تم حفظ الشعار بنجاح");
 }
+async function loadStoreLogo(){
+ const {data,error}=await sb
+  .from("store_settings")
+  .select("logo_url")
+  .eq("id",1)
+  .single();
+
+ if(error){
+  console.log("Logo load error:",error.message);
+  return;
+ }
+
+ if(data && data.logo_url){
+  const logo=document.getElementById("siteLogo");
+  logo.src=data.logo_url;
+  logo.style.display="block";
+ }
+}
 </script>
 <div id="productModal" style="
 display:none;
