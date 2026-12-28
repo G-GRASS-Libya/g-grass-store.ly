@@ -27,6 +27,88 @@ input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border
 .panel{background:white;padding:20px;border-radius:12px;margin:20px 0}
 .hidden{display:none}
 footer{background:#17251f;color:white;text-align:center;padding:25px;margin-top:30px}
+.edit-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  overflow-y:auto;
+}
+
+.edit-box{
+  background:white;
+  width:100%;
+  max-width:650px;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+  direction:rtl;
+}
+
+.edit-header{
+  background:#123c2d;
+  color:white;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.edit-header h2{margin:0}
+
+.edit-header button{
+  background:transparent;
+  color:white;
+  border:0;
+  font-size:24px;
+}
+
+.edit-content{padding:20px}
+
+.edit-content label{
+  display:block;
+  margin:12px 0 6px;
+  font-weight:bold;
+}
+
+.edit-content input,
+.edit-content textarea,
+.edit-content select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+  box-sizing:border-box;
+}
+
+.edit-content textarea{
+  min-height:90px;
+}
+
+.edit-footer{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  border-top:1px solid #ddd;
+}
+
+.edit-footer button{
+  flex:1;
+  padding:13px;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+@media(max-width:500px){
+  .edit-box{max-height:90vh;overflow-y:auto}
+}
 </style>
 </head>
 <body>
