@@ -107,7 +107,21 @@ let cart={};
 function saveProducts(){
  localStorage.setItem("gg_products",JSON.stringify(products));
 }
+let productView = "grid";
 
+function setProductView(view){
+ productView = view;
+
+ const box = document.getElementById("products");
+
+ if(view === "list"){
+   box.style.display = "flex";
+   box.style.flexDirection = "column";
+ } else {
+   box.style.display = "grid";
+   box.style.gridTemplateColumns = "repeat(auto-fit,minmax(160px,1fr))";
+ }
+}
 function renderProducts(){
  const box=document.getElementById("products");
  box.innerHTML="";
