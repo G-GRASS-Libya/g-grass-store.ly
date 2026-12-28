@@ -513,7 +513,57 @@ function closeEditModal(){
   document.getElementById("editModal").style.display = "none";
   editingProduct = null;
 }
+async function saveEditProduct(){
+  if(!editingProduct) return;
 
+  const name = document.getElementById("editName").value.trim();
+  const price = Number(document.getElementById("editPrice").value);
+  const desc = document.getElementById("editDesc").value.trim();
+  const category = document.getElementById("editCategory").value;
+  const file = document.getElementById("editImage").files[0];
+
+  if(!name || price <= 0){
+    alert("تأكد من اسم المنتج والسعر");
+    return;
+  }
+
+  let image = editingProduct.image;
+  let images = editingProduct.images || (image ? [image] : []);
+
+  if(file){
+    const fileName = Date.now() + "_" + file.name;
+
+    const {error: uploadError} = await sb.storage
+      .from("products").upload(fileName, file);
+
+    if(uploadError){
+      alert("فشل رفع الصورة: " + uploadError.message);
+      return;
+    }
+
+    const {data} = sb.storage.from("products").getPublicUrl(fileName);
+    image = data.publicUrl;
+    images = [image, ...images.slice(1)];
+  }
+
+  const {error} = await sb.from("products").update({
+    name,
+    price,
+    description: desc,
+    category,
+    image_url: image,
+    images
+  }).eq("id", editingProduct.id);
+
+  if(error){
+    alert("فشل التعديل: " + error.message);
+    return;
+  }
+
+  alert("تم حفظ التعديلات بنجاح");
+  closeEditModal();
+  await loadProducts();
+}
 
 
 async function editProduct(i){
