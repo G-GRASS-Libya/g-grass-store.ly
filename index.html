@@ -444,11 +444,19 @@ padding:20px;
 
  <button onclick="closeProduct()" style="float:left">✖</button>
 
+ <div style="display:flex;align-items:center;gap:10px;justify-content:center">
+
+ <button onclick="prevProductImage()" style="font-size:24px">❮</button>
+
  <img id="detailImage" src="" style="
  width:100%;
  max-height:300px;
  object-fit:contain;
  ">
+
+ <button onclick="nextProductImage()" style="font-size:24px">❯</button>
+
+</div>
 
  <h2 id="detailName"></h2>
  <p id="detailDesc"></p>
