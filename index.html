@@ -110,16 +110,30 @@ function renderProducts(){
  box.innerHTML="<p>لا توجد منتجات حالياً. انتظر إضافة المنتجات من الإدارة.</p>";
  return;
  }
+ function renderProducts(){
+ const box=document.getElementById("products");
+ box.innerHTML="";
+
+ if(!products.length){
+ box.innerHTML="<p>لا توجد منتجات حالياً. انتظر إضافة المنتجات من الإدارة.</p>";
+ return;
+ }
+
  products.forEach((p,i)=>{
  box.innerHTML+=`
  <div class="card">
- <img src="${p.image||'https://via.placeholder.com/400x250?text=G-GRASS'}" alt="صورة المنتج">
+ <img src="${p.image||'https://via.placeholder.com/400x250?text=G-GRASS'}"
+ alt="صورة المنتج"
+ onclick="openProduct(${i})"
+ style="cursor:pointer">
+
  <div class="card-content">
- <h3>${p.name}</h3>
+ <h3 onclick="openProduct(${i})" style="cursor:pointer">${p.name}</h3>
  <p>${p.desc||""}</p>
  <p class="price">${p.price} د.ل</p>
  <button class="primary" onclick="addToCart(${i})">أضف للسلة</button>
- </div></div>`;
+ </div>
+ </div>`;
  });
 }
 
