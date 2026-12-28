@@ -237,53 +237,56 @@ async function checkAdmin(){
 async function addProduct(){
  let name=document.getElementById("pname").value.trim();
  let price=Number(document.getElementById("pprice").value);
- let file=document.getElementById("pimage").files[0];
+ let files=Array.from(document.getElementById("pimage").files);
  let desc=document.getElementById("pdesc").value.trim();
 
  if(!name || price<=0){
-   alert("اكتب اسم المنتج والسعر");
-   return;
+  alert("اكتب اسم المنتج والسعر");
+  return;
  }
 
- if(!file){
-   alert("اختار صورة المنتج");
-   return;
+ if(!files.length){
+  alert("اختار صورة واحدة على الأقل");
+  return;
  }
 
- let image="";
+ let images=[];
 
- const fileName=Date.now()+"_"+file.name;
+ for(let file of files){
+  let fileName=Date.now()+"_"+Math.random().toString(36).slice(2)+"_"+file.name;
 
- const {error:uploadError}=await sb.storage
+  const {error:uploadError}=await sb.storage
    .from("products")
    .upload(fileName,file);
 
- if(uploadError){
+  if(uploadError){
    alert("فشل رفع الصورة: "+uploadError.message);
    return;
- }
+  }
 
- const {data:urlData}=sb.storage
+  const {data:urlData}=sb.storage
    .from("products")
    .getPublicUrl(fileName);
 
- image=urlData.publicUrl;
+  images.push(urlData.publicUrl);
+ }
 
  const {error}=await sb.from("products").insert({
-   name:name,
-   price:price,
-   image_url:image,
-   description:desc,
-   is_active:true,
-   stock:1
+  name:name,
+  price:price,
+  image_url:images[0],
+  images:images,
+  description:desc,
+  is_active:true,
+  stock:1
  });
 
  if(error){
-   alert("فشل حفظ المنتج: "+error.message);
-   return;
+  alert("فشل حفظ المنتج: "+error.message);
+  return;
  }
 
- alert("تم حفظ المنتج والصورة بنجاح");
+ alert("تم حفظ المنتج وجميع صوره بنجاح");
 
  document.getElementById("pname").value="";
  document.getElementById("pprice").value="";
