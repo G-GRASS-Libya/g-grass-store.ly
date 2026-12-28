@@ -530,7 +530,49 @@ async function saveMainBanner(){
 
  alert("تم حفظ جميع صور الواجهة بنجاح");
 }
+async function loadStoreLogo(){
+ const {data,error}=await sb
+  .from("store_settings")
+  .select("logo_url,banner_images")
+  .eq("id",1)
+  .single();
 
+ if(error){
+  console.log("Store settings error:",error.message);
+  return;
+ }
+
+ if(data.logo_url){
+  const logo=document.getElementById("siteLogo");
+  logo.src=data.logo_url;
+  logo.style.display="block";
+ }
+
+ const slides=document.getElementById("bannerSlides");
+ const images=data.banner_images || [];
+
+ if(images.length){
+  slides.innerHTML=images.map((url,i)=>`
+   <img src="${url}" style="
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    display:${i===0?'block':'none'};
+   ">
+  `).join("");
+
+  let current=0;
+  const allSlides=slides.querySelectorAll("img");
+
+  if(window.bannerTimer) clearInterval(window.bannerTimer);
+
+  window.bannerTimer=setInterval(()=>{
+   allSlides[current].style.display="none";
+   current=(current+1)%allSlides.length;
+   allSlides[current].style.display="block";
+  },4000);
+ }
+}
 loadStoreLogo();
 </script>
 <div id="productModal" style="
