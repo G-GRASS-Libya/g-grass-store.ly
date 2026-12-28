@@ -757,5 +757,47 @@ function closeProduct(){
  document.getElementById("productModal").style.display="none";
 }
 </script>
+<div id="editModal" class="edit-modal" style="display:none">
+  <div class="edit-box">
+
+    <div class="edit-header">
+      <h2>تعديل المنتج</h2>
+      <button onclick="closeEditModal()">✕</button>
+    </div>
+
+    <div class="edit-content">
+
+      <label>اسم المنتج</label>
+      <input id="editName" type="text">
+
+      <label>السعر بالدينار</label>
+      <input id="editPrice" type="number">
+
+      <label>وصف المنتج</label>
+      <textarea id="editDesc"></textarea>
+
+      <label>القسم</label>
+      <select id="editCategory">
+        <option value="رخام كورين">رخام كورين</option>
+        <option value="منتجات G*GRASS">منتجات G*GRASS</option>
+        <option value="منتجات OSCAR">منتجات OSCAR</option>
+        <option value="منتجات BLUM">منتجات BLUM</option>
+      </select>
+
+      <label>صورة المنتج الحالية</label>
+      <img id="editPreview" style="width:150px;display:block;margin:10px 0">
+
+      <label>تغيير الصورة (اختياري)</label>
+      <input id="editImage" type="file" accept="image/*">
+
+    </div>
+
+    <div class="edit-footer">
+      <button onclick="closeEditModal()">إلغاء</button>
+      <button class="primary" onclick="saveEditProduct()">حفظ التعديلات</button>
+    </div>
+
+  </div>
+</div>
 </body>
 </html>
