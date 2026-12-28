@@ -85,6 +85,12 @@ margin:auto;
 <button class="dark" onclick="checkAdmin()">دخول</button>
 <div id="adminTools" class="hidden">
 <hr>
+
+<h3>تغيير شعار المتجر</h3>
+<input id="logoFile" type="file" accept="image/*">
+<button class="primary" onclick="saveStoreLogo()">حفظ الشعار</button>
+
+<hr>
 <h3>إضافة منتج</h3>
 <input id="pname" placeholder="اسم المنتج">
 <input id="pprice" type="number" placeholder="السعر بالدينار">
@@ -92,6 +98,7 @@ margin:auto;
 <input id="pimage" type="file" accept="image/*" multiple>
 <textarea id="pdesc" placeholder="وصف المنتج"></textarea>
 <button class="primary" onclick="addProduct()">حفظ المنتج</button>
+
 <h3>حذف منتج</h3>
 <div id="deleteList"></div>
 </div>
