@@ -164,16 +164,23 @@ function setProductView(view){
 
 let selectedCategory = "الكل";
 
+
 function renderProducts(){
  const box=document.getElementById("products");
  box.innerHTML="";
 
- if(!products.length){
-  box.innerHTML="<p>لا توجد منتجات حالياً. انتظر إضافة المنتجات من الإدارة.</p>";
+ let filteredProducts = selectedCategory === "الكل"
+ ? products
+ : products.filter(p=>p.category===selectedCategory);
+
+ if(!filteredProducts.length){
+  box.innerHTML="<p>لا توجد منتجات في هذا القسم حالياً.</p>";
   return;
  }
 
- products.forEach((p,i)=>{
+ filteredProducts.forEach(p=>{
+  let i=products.indexOf(p);
+
   box.innerHTML+=`
   <div class="card" style="${productView === 'list' ? 'display:flex;flex-direction:row;align-items:center;gap:12px;text-align:right;' : ''}">
    <img
@@ -191,6 +198,12 @@ function renderProducts(){
   </div>`;
  });
 }
+
+function filterCategory(category){
+ selectedCategory=category;
+ renderProducts();
+}
+
 
 function addToCart(i){
  cart[i]=(cart[i]||0)+1;
