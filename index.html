@@ -460,21 +460,47 @@ padding:20px;
 </div>
 
 <script>
+let currentProductImages = [];
+let currentImageIndex = 0;
+
 function openProduct(i){
  const p=products[i];
 
- document.getElementById("detailImage").src=
- p.image || "https://via.placeholder.com/400x250";
+ currentProductImages = p.images && p.images.length
+   ? p.images
+   : [p.image || "https://via.placeholder.com/400x250"];
+
+ currentImageIndex = 0;
+
+ showProductImage();
 
  document.getElementById("detailName").textContent=p.name;
  document.getElementById("detailDesc").textContent=p.desc || "";
  document.getElementById("detailPrice").textContent=p.price+" د.ل";
 
  document.getElementById("detailCart").onclick=function(){
- addToCart(i);
+  addToCart(i);
  };
 
  document.getElementById("productModal").style.display="block";
+}
+
+function showProductImage(){
+ document.getElementById("detailImage").src =
+ currentProductImages[currentImageIndex];
+}
+
+function nextProductImage(){
+ currentImageIndex =
+ (currentImageIndex + 1) % currentProductImages.length;
+ showProductImage();
+}
+
+function prevProductImage(){
+ currentImageIndex =
+ (currentImageIndex - 1 + currentProductImages.length)
+ % currentProductImages.length;
+ showProductImage();
 }
 
 function closeProduct(){
