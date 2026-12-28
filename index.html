@@ -459,22 +459,17 @@ async function editProduct(i){
   "منتجات BLUM"
  ];
 
- let selected=prompt(
-  "اختار رقم القسم:\n"+
-  "1 - رخام كورين\n"+
-  "2 - منتجات G*GRASS\n"+
-  "3 - منتجات OSCAR\n"+
-  "4 - منتجات BLUM",
-  String(categories.indexOf(p.category)+1 > 0
-   ? categories.indexOf(p.category)+1 : 2)
+ const category=prompt(
+  "اكتب رقم القسم:\n1- رخام كورين\n2- منتجات G*GRASS\n3- منتجات OSCAR\n4- منتجات BLUM",
+  String(categories.indexOf(p.category)+1 || 2)
  );
 
- if(selected===null) return;
+ if(category===null) return;
 
- const category=categories[Number(selected)-1];
+ const selected=categories[Number(category)-1];
 
- if(!category){
-  alert("اختار رقم من 1 إلى 4");
+ if(!selected){
+  alert("رقم القسم غير صحيح");
   return;
  }
 
@@ -482,7 +477,7 @@ async function editProduct(i){
   name:name.trim(),
   price:price,
   description:desc.trim(),
-  category:category
+  category:selected
  }).eq("id",p.id);
 
  if(error){
