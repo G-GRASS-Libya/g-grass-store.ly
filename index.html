@@ -408,33 +408,70 @@ async function loadProducts(){
   renderDeleteList();
 }
 
-window.editProduct = function(i){
-  const p = products[i];
-  if(!p){ alert("المنتج غير موجود"); return; }
 
-  const name = prompt("اسم المنتج:",p.name);
-  if(name===null) return;
+window.editProduct = async function(i){
+  const p=products[i];
+  if(!p){alert("المنتج غير موجود");return;}
 
-  const price = Number(prompt("السعر:",p.price));
-  if(!price || price<=0) return alert("السعر غير صحيح");
+  const name=prompt("اسم المنتج:",p.name);
+  if(name===null)return;
 
-  const image = prompt("رابط الصورة:",p.image||"");
-  if(image===null) return;
+  const price=Number(prompt("السعر:",p.price));
+  if(!price || price<=0){
+    alert("السعر غير صحيح");
+    return;
+  }
 
-  const desc = prompt("وصف المنتج:",p.desc||"");
-  if(desc===null) return;
+  const image=prompt("رابط الصورة:",p.image||"");
+  if(image===null)return;
 
-  sb.from("products").update({
+  const desc=prompt("وصف المنتج:",p.desc||"");
+  if(desc===null)return;
+
+  const categories=[
+    "رخام كورين",
+    "منتجات G*GRASS",
+    "منتجات OSCAR",
+    "منتجات BLUM"
+  ];
+
+  const current=categories.indexOf(p.category);
+  
+  const choice=prompt(
+    "اختار قسم المنتج:\n"+
+    "1 - رخام كورين\n"+
+    "2 - منتجات G*GRASS\n"+
+    "3 - منتجات OSCAR\n"+
+    "4 - منتجات BLUM",
+    String(current>=0 ? current+1 : 2)
+  );
+
+  if(choice===null)return;
+
+  const category=categories[Number(choice)-1];
+
+  if(!category){
+    alert("رقم القسم غير صحيح");
+    return;
+  }
+
+  const {error}=await sb.from("products").update({
     name:name.trim(),
     price:price,
     image_url:image.trim(),
-    description:desc.trim()
-  }).eq("id",p.id).then(({error})=>{
-    if(error){ alert("فشل التعديل: "+error.message); return; }
-    alert("تم تعديل المنتج بنجاح");
-    loadProducts();
-  });
+    description:desc.trim(),
+    category:category
+  }).eq("id",p.id);
+
+  if(error){
+    alert("فشل التعديل: "+error.message);
+    return;
+  }
+
+  alert("تم تعديل المنتج والقسم بنجاح");
+  await loadProducts();
 };
+
 
 
 async function editProduct(i){
