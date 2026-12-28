@@ -441,6 +441,41 @@ function renderDeleteList(){
  </p>
  `).join("");
 }
+async function saveStoreLogo(){
+ const file=document.getElementById("logoFile").files[0];
+
+ if(!file){
+  alert("اختار صورة الشعار أولاً");
+  return;
+ }
+
+ const fileName="store-logo-"+Date.now()+"."+file.name.split(".").pop();
+
+ const {error:uploadError}=await sb.storage
+  .from("products")
+  .upload(fileName,file);
+
+ if(uploadError){
+  alert("فشل رفع الشعار: "+uploadError.message);
+  return;
+ }
+
+ const {data:urlData}=sb.storage
+  .from("products")
+  .getPublicUrl(fileName);
+
+ const {error}=await sb
+  .from("store_settings")
+  .update({logo_url:urlData.publicUrl})
+  .eq("id",1);
+
+ if(error){
+  alert("فشل حفظ الشعار: "+error.message);
+  return;
+ }
+
+ alert("تم حفظ الشعار بنجاح");
+}
 </script>
 <div id="productModal" style="
 display:none;
