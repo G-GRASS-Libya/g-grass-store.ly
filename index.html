@@ -303,7 +303,10 @@ let selectedCategory = "الكل";
 
 function renderProducts(){
  const box=document.getElementById("products");
- box.innerHTML="";
+box.style.display = "grid";
+box.style.gridTemplateColumns = "repeat(2,minmax(0,1fr))";
+box.style.gap = "10px";
+box.innerHTML="";
 
  let filteredProducts = selectedCategory === "الكل"
  ? products
