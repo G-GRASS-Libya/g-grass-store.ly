@@ -290,17 +290,12 @@ function saveProducts(){
 let productView = "grid";
 
 function setProductView(view){
- productView = view;
+ productView = "grid";
 
  const box = document.getElementById("products");
-
- if(view === "list"){
-   box.style.display = "flex";
-   box.style.flexDirection = "column";
- } else {
-   box.style.display = "grid";
-   box.style.gridTemplateColumns = "repeat(auto-fit,minmax(160px,1fr))";
- }
+ box.style.display = "grid";
+ box.style.gridTemplateColumns = "repeat(2,minmax(0,1fr))";
+ box.style.gap = "10px";
 }
 
 let selectedCategory = "الكل";
